@@ -1,0 +1,17 @@
+⚠ [9047/9057] Built Challenge (13s)
+warning: Challenge.lean:53:8: declaration uses `sorry`
+✔ [9049/9057] Built Statements (13s)
+ℹ [9051/9057] Built OeisA394429.Proof (14s)
+info: OeisA394429/Proof.lean:204:0: 'A394429.exactPeriod7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA394429/Proof.lean:224:0: 'A394429.exactPeriod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA394429/Proof.lean:244:0: 'A394429.exactPeriod9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA394429/Proof.lean:264:0: 'A394429.exactPeriod10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA394429/Proof.lean:284:0: 'A394429.exactPeriod11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA394429/Proof.lean:304:0: 'A394429.exactPeriod12' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9052/9057] Built OeisA394429 (4.2s)
+✔ [9054/9057] Built Solution (4.3s)
+ℹ [9056/9057] Built Verify (3.0s)
+info: Verify.lean:54:0: 'Verify.A394429_lengths7To12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:55:0: 'Verify.solution_lengths7To12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:56:0: 'OeisA394429.lengths7To12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9057 jobs).

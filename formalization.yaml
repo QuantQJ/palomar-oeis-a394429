@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A394429: the map x -> A257850(x) + A257297(x) has infinitely many cycles of each exact length 7 to 12"
+  description: >-
+    Let F(x) = A257850(x) + A257297(x) = floor(x/10) * (x mod 10) + (initial digit of x)
+    * (x with its initial digit removed), in base 10; OEIS A394429 lists the minima of
+    the cycles of F. The entry records infinitely many m-cycles for m < 7 and asks "Are
+    there any longer cycles?". The formalization proves that for each m = 7, 8, 9, 10,
+    11, 12 and every bound B there is an integer x > B with F^m(x) = x and F^i(x) != x
+    for 0 < i < m; hence F has infinitely many cycles of each of these six exact
+    lengths. Nothing is proved about lengths 13 and above. The Lean proof checks
+    explicit families of starting values by kernel computation (decide +kernel; no
+    native_decide).
+  authors:
+    - "James Campbell Ross Stuart Kerr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "James Campbell Ross Stuart Kerr"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "11B83"]
+
+sources:
+  - title: "OEIS A394429: Numbers which are the minimum of a cycle in the map x -> A257850(x) + A257297(x) (sequence, and the question in its comments)"
+    authors:
+      - "Nicolas Bělohoubek"
+    contributors:
+      - name: "Nicolas Bělohoubek"
+        role: "problem-proposer"
+    id: "https://oeis.org/A394429"
+    type: "other"
+    location: "https://oeis.org/A394429, comments section"
+    relationship: "adapts"
+    note: >-
+      Type: OEIS entry. The entry says: "There are infinitely many m-cycles for m < 7.
+      For a proof of the existence of 1-cycles, see A368062. The existence of 2-cycles
+      through 6-cycles is proved by construction, see links. Are there any longer
+      cycles?" (read on 2026-12-05; the comment is unsigned and by the author of the
+      entry). The Lean theorem extends the statement about m < 7 to the lengths 7 to
+      12, which answers the question for those lengths; the proof is the Lean proof in
+      this repository.
+
+related_formalizations:
+  - id: "https://github.com/QuantQJ/oeis-proofs/tree/480dcbe0bea4445db630804f579a7ce58700ba2e/lean-verified"
+    relationship: "adapts"
+    note: >-
+      Source of the proof, by the same author. OeisA394429/Proof.lean is
+      lean-verified/Proofs/A394429.lean of that repository at the commit linked,
+      ported to Lean's module system with no change to statements or proofs
+      (PORTING.md). Written arguments by the author for these lengths are
+      A394429-long-cycles/README.md (lengths 7 to 11) and
+      A394429-long-cycles/PERIOD-12.md (length 12) in that repository. They are not
+      comments of the OEIS entry.
+
+status:
+  scope: >-
+    One theorem, covering the six exact cycle lengths 7, 8, 9, 10, 11, 12. Nothing is
+    stated for lengths 13 and above, and the sequence A394429 itself (the minima of the
+    cycles) is not computed or characterized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "OeisA394429.lengths7To12"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex (model version not recorded)", "Claude (via Claude Code)"]
+      framework: "n/a"
+      tool_setup: "AI coding agents working in a local Lean 4 / Mathlib checkout, directed by the author; the port to Lean's module system and the Challenge/Solution packaging were also done by an AI coding agent"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    A mix of human direction and AI agents. The Lean proof was written by AI
+    coding agents and compiled locally. No written proof of this statement is
+    an approved comment of the OEIS entry.
+
+fidelity:
+  divergences: >-
+    (1) The sequence A394429 (minima of cycles) is not a Lean object. The statement is
+    about the map: for each m from 7 to 12 and every bound B there is x > B whose first
+    return to itself under the map happens after exactly m steps. Infinitely many cycles
+    of exact length m follow, since a cycle has finitely many points. (2) The map is
+    written with x / 10^(Nat.log 10 x) for the initial digit and x mod 10^(Nat.log 10 x)
+    for x with its initial digit removed; for x < 10 this gives 0, as in A257297 and
+    A257850. (3) The entry's question is open-ended ("any longer cycles?"); the theorem
+    answers it for lengths 7 to 12 only.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No written proof of this statement has been reviewed or approved by OEIS editors.
+    The Lean statement has not been reviewed by a third party. Mechanical checks by the
+    author's tools are recorded in verification/: full build, axioms of the theorem,
+    keyword search, check of the port, and comparison of the elaborated Challenge and
+    Solution statements. Comparator was not run locally.
+
+alignment:
+  namespace: "OeisA394429"
+  statements:
+    - source: "OEIS A394429, comments section, question of the author"
+      lean: "OeisA394429.lengths7To12"
+      module: "Solution"
+      status: "proved"
+      note: "Existence of arbitrarily large points of exact period m for m = 7..12; see fidelity.divergences."
+
+acknowledgements: "Mathlib; the OEIS and its editors; Nicolas Bělohoubek for the sequence, the constructions for lengths 2 to 6 and the question."

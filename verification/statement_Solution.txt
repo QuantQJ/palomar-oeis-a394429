@@ -1,0 +1,33 @@
+def OeisA394429.decimalMap : (x : Nat) → Nat :=
+fun (x : Nat) =>
+  have place : Nat :=
+    @HPow.hPow.{0, 0, 0} Nat Nat Nat
+      (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+      (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))
+      (Nat.log (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10))) x);
+  @HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) x place)
+      (@HMod.hMod.{0, 0, 0} Nat Nat Nat (@instHMod.{0} Nat Nat.instMod) x place))
+    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+      (@HMod.hMod.{0, 0, 0} Nat Nat Nat (@instHMod.{0} Nat Nat.instMod) x
+        (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10))))
+      (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv) x
+        (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))))
+def OeisA394429.FirstReturn : (x m : Nat) → Prop :=
+fun (x m : Nat) =>
+  And (@LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m)
+    (And (@Eq.{1} Nat (@Nat.iterate.{1} Nat OeisA394429.decimalMap m x) x)
+      (∀ (i : Nat),
+        @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) i →
+          @LT.lt.{0} Nat instLTNat i m → @Ne.{1} Nat (@Nat.iterate.{1} Nat OeisA394429.decimalMap i x) x))
+def OeisA394429.ArbitrarilyLargeStarts : (m : Nat) → Prop :=
+fun (m : Nat) =>
+  ∀ (B : Nat), @Exists.{1} Nat fun (x : Nat) => And (@LT.lt.{0} Nat instLTNat B x) (OeisA394429.FirstReturn x m)
+OeisA394429.lengths7To12 : And
+  (OeisA394429.ArbitrarilyLargeStarts (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))))
+  (And (OeisA394429.ArbitrarilyLargeStarts (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+    (And (OeisA394429.ArbitrarilyLargeStarts (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+      (And (OeisA394429.ArbitrarilyLargeStarts (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10))))
+        (And (OeisA394429.ArbitrarilyLargeStarts (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))
+          (OeisA394429.ArbitrarilyLargeStarts (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))))))
